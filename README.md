@@ -2,8 +2,7 @@
 
 A modern, AI-powered tool to optimize your page titles and meta descriptions for search engines. Built with React and designed for speed and aesthetics.
 
-![SEO Optimizer Screenshot](./public/screenshot.png) 
-*(Note: You might want to add a screenshot here)*
+![SEO Optimizer workspace](./public/screenshot.png)
 
 ## Features
 
@@ -16,7 +15,7 @@ A modern, AI-powered tool to optimize your page titles and meta descriptions for
 ## Tech Stack
 
 - **Frontend**: React, Vite
-- **Styling**: Tailwind CSS v4, Lucide React (Icons)
+- **UI** uses [Forma UI](https://xcrap.github.io/forma-ui/) for React, Tailwind CSS v4 and Lucide React icons.
 - **AI Integration**: Local Vite/Bun API backed by Codex CLI or the OpenAI SDK
 - **State Management**: React `useState` / `useEffect` with local SQLite persistence through the Vite/Bun API
 - **Local Data**: Presets and drafts are stored in `database/seo-optimizer.sqlite`
@@ -75,14 +74,17 @@ This app uses one server: Vite serves the React app and mounts `/api/*` in the s
 
 Preset prompts, the selected preset, and title/description drafts are saved under `DB_PATH`, which defaults to `database/` and uses `seo-optimizer.sqlite` inside that directory. The database file and its SQLite sidecar files are git-ignored. On first launch after upgrading from browser storage, the app migrates existing `localStorage` presets/drafts into SQLite and clears the old browser keys after the migration succeeds.
 
-`bun run build` still creates a static frontend in `dist/`, but AI generation and local persistence need the server-side `/api/*` endpoints. For local use, run Vite dev or preview so the bundled local API middleware is available.
+`bun run build` creates a static frontend in `dist/`. Vite loads all Forma components during development and runs the local `fui` command to include only the styles used in `src/` and `index.html` in the production build. Use `bunx fui check -i src/index.css` to validate the templates.
+
+AI generation and local persistence need the server's `/api/*` endpoints. For local use, run Vite dev or preview so the bundled local API middleware is available.
 
 ## Usage
 
-1. **Enter Content**: Paste your current page title and description (or leave blank).
-2. **Select Preset**: Choose a preset strategy from the top bar (or create your own in "Manage Presets").
-3. **Generate**: Click "Generate Optimization" to receive AI-suggested variations.
-4. **Copy**: Click the copy icon to grab the suggestions.
+1. Paste a page title, a meta description or both.
+2. Choose an active preset or open **Manage presets** to create, edit, duplicate, delete, import or export presets.
+3. Use **Advanced settings** to adjust the prompt and target lengths. The counters flag text outside the target range. You can still submit it for optimization.
+4. Click **Optimize content** or press `Cmd+Enter` on Mac or `Ctrl+Enter` on other platforms while editing.
+5. Copy the title or any description using its copy button. **Clear results** keeps your draft.
 
 ## License
 
